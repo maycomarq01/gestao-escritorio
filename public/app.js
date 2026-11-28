@@ -116,6 +116,7 @@ function render() {
     <nav class="side">
       <div class="brand">Escritório</div>
       ${nav('painel', 'Avisos', unseen)}${nav('clientes', 'Clientes')}${nav('reuniao', 'Reunião')}${nav('equipe', 'Equipe')}
+      <a class="nav-link" href="/acervo"><span>Acervo histórico</span></a>
     </nav>
     <main class="content">${view()}</main>
   </div>`;

@@ -399,6 +399,8 @@ const STATIC = {
   '/icon-180.png': ['icon-180.png', 'image/png'],
   '/icon-192.png': ['icon-192.png', 'image/png'],
   '/icon-512.png': ['icon-512.png', 'image/png'],
+  '/acervo': ['acervo.html', 'text/html; charset=utf-8'],
+  '/acervo.css': ['acervo.css', 'text/css; charset=utf-8'],
 };
 
 function sendJson(res, status, data) {
@@ -433,6 +435,10 @@ async function handle(req, res) {
     "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
 
   if (req.method === 'GET' && STATIC[pathname]) return sendFile(res, ...STATIC[pathname]);
+  if (req.method === 'GET' && /^\/acervo\/[a-z0-9-]+\.jpg$/.test(pathname)
+    && fs.existsSync(path.join(__dirname, 'public', pathname))) {
+    return sendFile(res, pathname.slice(1), 'image/jpeg');
+  }
   if (req.method === 'GET' && /^\/c\/[a-f0-9]+$/.test(pathname)) {
     res.setHeader('X-Robots-Tag', 'noindex');
     return sendFile(res, 'portal.html', 'text/html; charset=utf-8');

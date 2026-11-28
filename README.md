@@ -49,3 +49,7 @@ Depois de publicado, com o endereço `https`:
 ## Página do cliente
 
 Cada cliente tem um link privado, sem senha, em que aparecem só os itens marcados como "Mostrar na página do cliente". Quem tiver o link consegue ver a página, então use "Trocar o link" se ele for compartilhado por engano.
+
+## Acervo histórico
+
+A página `/acervo` (link "Acervo histórico" no menu) mostra as fotos das casas antigas de Anápolis que estão na pasta "acervo histórico › fotos casas" do Drive, com a história de cada casa e de cada dono. As fotos ficam em `public/acervo`. A página não pede login, então quem tiver o endereço consegue vê-la.
